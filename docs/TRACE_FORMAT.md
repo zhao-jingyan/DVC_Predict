@@ -12,11 +12,16 @@ PROJECT_PYTHON="$PWD/.venv/bin/python"
 (cd artifacts/upstream/dvc-bench && "$PROJECT_PYTHON" -m dvc pull data/small/dataset.dvc)
 uv run dvc-predict capture --output artifacts/runs/workload-new
 uv run python scripts/verify_capture.py artifacts/runs/workload-new
+uv run dvc-predict capture --scenario churn --output artifacts/runs/churn-new
+uv run python scripts/verify_capture.py artifacts/runs/churn-new
+uv run python scripts/probe_capacity.py artifacts/runs/churn-new
 ```
 
 输出目录必须不存在。small 固定为 2226 个文件、93108255 字节、目录 ID `dd6db8e6668087827e32a45fd903c719.dir`，由真实 `dvc add` 再次校验。原始图像、逐请求记录、宿主绝对路径和缓存只保存在忽略的 `artifacts/`；提交运行摘要与校验和。
 
 ## 真实操作顺序
+
+默认 `--scenario subset` 保留原来的恢复 smoke 场景：
 
 1. 将官方 small 复制到隔离的 Git/DVC 项目，配置 hardlink，add 并提交 v1。
 2. 按路径排序，完整扫描 v1，每次 `os.pread` 最多 64 KiB。
@@ -26,6 +31,10 @@ uv run python scripts/verify_capture.py artifacts/runs/workload-new
 
 扫描为文件字节读取，不做图像解码或模型训练。这个负载用于确认版本、对象和读取能够关联，不声称代表训练服务或生产业务。包含上游的 Thumbs.db；不能把整个数据集字节数当作有效图像字节数。
 
+`--scenario churn` 用于准备空间竞争实验：v1 预先排除完整输入排序后的 `files[1::10]`，v2 排除 `files[::10]`。实际删除 223 个文件、换入此前未进入 v1 的 223 个官方文件，产生新的数据对象，同时保留旧缓存。读取与恢复步骤相同，内容仍来自同一固定的官方 small。当前没有模型训练阶段或策略收益比较。
+
+采集前逐文件核对完整输入与官方目录对象。上游仓库仍使用旧缓存布局，目录对象路径交由固定版本的 `Output.cache_path` 解析；不能把新建实验仓库的 `files/md5` 路径硬套到所有已有仓库。
+
 ## 公共字段
 
 每行一个 JSON，公共字段为 `schema`、连续的 `seq`、`phase`、`kind`、`source` 和 `observed_ns`。最后一个字段是相对采集起点的宿主单调时间，表示记录观测到的时间。对象差分和维护命令在操作结束后记录，不提供内部对象分配或请求到达时间。
@@ -33,6 +42,7 @@ uv run python scripts/verify_capture.py artifacts/runs/workload-new
 | kind | source | 已有字段与含义 |
 | --- | --- | --- |
 | phase.begin / phase.end | control | 阶段边界；结束时有 success，异常结束保留失败记录 |
+| dataset.observed | validation | 校验后的完整官方输入目录 ID、文件数和字节数 |
 | command.observed | maintenance | 原版命令、返回码、commands.json 索引；不是维护字节 I/O |
 | objects.observed | validation | 真实快照中的引用、相邻快照新增／消失的对象；时间范围内的差分，不能解释为精确生命周期事件 |
 | version.observed | validation | 当前版本、实际 Git 提交 ID、当时已知的保留版本引用和活跃引用；不包含未来版本信息 |

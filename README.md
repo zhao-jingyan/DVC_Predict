@@ -55,6 +55,8 @@ DVC 项目可能需要在本地保留多个数据版本。当前实验使用的�
 - [Test bench 设计](docs/TEST_BENCH.md)：请求、布局、成本和数据校验。
 - [DVC 调研清单](docs/DVC_RESEARCH.md)：需要读清楚的机制和证据。
 - [公开轨迹与工具复用](docs/TRACE_REUSE.md)：候选数据、实际验证记录、现成工具选择与未解决的问题。
+- [应用轨迹格式](docs/TRACE_FORMAT.md)：官方 small 上的真实版本操作、逻辑读取及独立核验。
+- [空间场景核对](docs/CAPACITY_GATE.md)：版本轮换、容量下界和区段形状的理论边界。
 - [DiskSim 容器验证](docs/DISKSIM.md)：固定环境、逐项数值验证、已发现的偏差及复现命令。
 - [DVC 改造方案](docs/DVC_INTEGRATION.md)：接入路径、接口和存储边界。
 - [对照实验协议](docs/EXPERIMENTS.md)：基线、负载、指标和公平性要求。

@@ -22,6 +22,7 @@ def main() -> None:
     workload = commands.add_parser("capture", help="使用官方 small 采集 DVC 版本和应用逻辑读取")
     workload.add_argument("--bench", type=Path, default=Path("artifacts/upstream/dvc-bench"))
     workload.add_argument("--output", type=Path, required=True)
+    workload.add_argument("--scenario", choices=["subset", "churn"], default="subset")
     args = parser.parse_args()
     if args.command == "research":
         from .research import research
@@ -34,4 +35,4 @@ def main() -> None:
     elif args.command == "capture":
         from .workload import capture
 
-        capture(args.bench, args.output)
+        capture(args.bench, args.output, args.scenario)

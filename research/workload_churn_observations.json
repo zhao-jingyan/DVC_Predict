@@ -1,0 +1,167 @@
+{
+  "primary_run": "artifacts/runs/workload-churn-03",
+  "summary": {
+    "scope": "官方 small + 受控扫描和随机窗口 pread；不是生产访问或块设备 trace",
+    "cache_scope": "未绕过页缓存，不从宿主耗时推算 HDD 延迟；校验读取单独分类",
+    "maintenance_scope": "仅命令和对象快照差分，未采集 DVC 维护字节 I/O",
+    "revision": "a9a165473a81e749c2189cbe8d356ebea1e2f6fd",
+    "dataset": {
+      "dataset": "small",
+      "dataset_oid": "dd6db8e6668087827e32a45fd903c719.dir",
+      "dataset_bytes": 93108255,
+      "dataset_files": 2226
+    },
+    "seed": 20261210,
+    "scenario": "churn",
+    "filter": "v2 排除排序后的 files[::10]；churn 的 v1 预先排除 files[1::10]，subset 的 v1 使用全部输入",
+    "link_type": "hardlink；每次应用打开时核对同 fd 的 inode、设备和缓存身份",
+    "removed_files": 223,
+    "added_files": 223,
+    "transition": {
+      "new_data_objects": 223,
+      "new_data_bytes": 7474745,
+      "new_directory_objects": 1,
+      "v1_objects_preserved": true
+    },
+    "versions": {
+      "v1": {
+        "files": 2003,
+        "bytes": 85633510,
+        "referenced_objects": 2004
+      },
+      "v2": {
+        "files": 2003,
+        "bytes": 85694562,
+        "referenced_objects": 2004
+      }
+    },
+    "identities": {
+      "retained_objects": 2228,
+      "shared_objects": 1780,
+      "historical_only_objects": 224
+    },
+    "scans": {
+      "v1": {
+        "requests": 2458,
+        "bytes": 85633510,
+        "transcript_sha256": "99a3c20a07aef33eea293e92ac944c93ad32d0af7ecb53f31438b56d3f57c347"
+      },
+      "v2": {
+        "requests": 2456,
+        "bytes": 85694562,
+        "transcript_sha256": "aac42ef9053517935af61cd96fb509cbed0711710f7f96be1148272a6a8559cd"
+      },
+      "restored_v1": {
+        "requests": 2458,
+        "bytes": 85633510,
+        "transcript_sha256": "99a3c20a07aef33eea293e92ac944c93ad32d0af7ecb53f31438b56d3f57c347"
+      },
+      "random_v2": {
+        "requests": 256,
+        "bytes": 1044297,
+        "transcript_sha256": "492bca72f033960a6208160e998030e8c8a592a703a44d007ab0d8556c083855"
+      }
+    },
+    "events": 7678,
+    "restores_verified": [
+      "v1",
+      "v2"
+    ],
+    "sha256": {
+      "events.jsonl": "930929917ada4dca4252e9d79bb3ece0e5c0ccac90001b430ce4eeb8a75e32f5",
+      "references.json": "79187f7eb7599cabb19239ec6316e0a43993636a26f92aa41580102a91b28b06",
+      "snapshots.json": "f24e8f887e19446fd9a538e587a5ebb68c34e240903df55b1784c70ae15ee619",
+      "commands.json": "9c8ece34a60fea97db0610bf491a17db798a31bbc73efd4df945eccc0f31050d",
+      "workload.py": "18274b2f15dd4ae70a937264cdf945d90c0357e1a6a21614fe3dacad740824b7",
+      "research.py": "cd0de5802ff845c1c054466e6435559d775cc936a483c7d6cb5b6f62809a0dbf",
+      "uv.lock": "a8e7d929bcbcdb184cd93c570b4db5562f924c997c70437562a771b4d6579504",
+      "upstream_metadata": "5102d2d77eebb535a7bc812f96a67f742428fa2fe7694915ce0230c1ace86056"
+    }
+  },
+  "verification": {
+    "verified_read_events": 7628,
+    "verified_read_bytes": 258005879,
+    "version_sequence": [
+      "v1",
+      "v2",
+      "v1",
+      "v2"
+    ],
+    "normalized_reads_sha256": "0b7f475d382c11f2c9f4d7bd8f984f90e0d883d94150275599aa7862201a031e",
+    "scope": "逐请求核对实际缓存切片；去掉宿主时间后比较重现性，不代表设备 I/O",
+    "verifier_sha256": "44d0965e3e5c19cf8ede5aefb63b1b8c0a6ed7276614bba203ba0e1161e7ca6a"
+  },
+  "capacity_gate": {
+    "scope": "逻辑对象池的容量必要条件和构造边界；未分配实际区段、未运行 HDD 模型",
+    "allocation_unit_bytes": 4096,
+    "accounting": "文件与 .dir 对象分别向上取整；不含文件系统、Git、映射表和 inode 开销",
+    "scenario": "churn",
+    "objects": {
+      "retained": 2228,
+      "new_data": 223,
+      "new_directory": 1,
+      "historical_only": 224
+    },
+    "charged_bytes": {
+      "v1": 89849856,
+      "v2_only": 89919488,
+      "retain_both": 97935360,
+      "incoming": 8085504,
+      "historical_only": 8015872
+    },
+    "impossible_case": {
+      "capacity_bytes": 97931264,
+      "fits_each_version_alone": true,
+      "cannot_retain_both": true,
+      "meaning": "总量不足；重排不能解决，不能通过删历史冒充同保留条件下的策略收益"
+    },
+    "feasible_shape_witness": {
+      "capacity_bytes": 107728896,
+      "free_before_new_objects_bytes": 17879040,
+      "free_after_new_objects_bytes": 9793536,
+      "same_free_total": true,
+      "contiguous_largest_free_bytes": 17879040,
+      "isolated_holes_largest_free_bytes": 4096,
+      "enough_occupied_units_to_separate_holes": true,
+      "new_data_extents_if_contiguous_per_object": 223,
+      "new_data_extents_if_all_holes_one_unit": 1938,
+      "meaning": "两种空闲形状的算术构造，尚非实际分配器或同初态策略对照"
+    },
+    "observed_reads_of_new_data": {
+      "scan_v2": {
+        "requests": 242,
+        "bytes": 7474745
+      },
+      "random_v2": {
+        "requests": 30,
+        "bytes": 122880
+      }
+    },
+    "sha256": {
+      "snapshots": "f24e8f887e19446fd9a538e587a5ebb68c34e240903df55b1784c70ae15ee619",
+      "events": "930929917ada4dca4252e9d79bb3ece0e5c0ccac90001b430ce4eeb8a75e32f5",
+      "script": "4e809d675d8a7569070512fd77fe2a24c0dd46e8367e98359f92cb18646ef4ef"
+    }
+  },
+  "repeat": {
+    "run": "artifacts/runs/workload-churn-02",
+    "same_reads": true,
+    "same_phase_statistics": true,
+    "same_reference_labels": true,
+    "same_capacity_arithmetic": true
+  },
+  "subset_regression": {
+    "run": "artifacts/runs/workload-subset-regression",
+    "same_reads_as_original": true,
+    "normalized_reads_sha256": "5bf16376781ff16163246605cabcecd187c50896869a635fcc1122003947ae2a"
+  },
+  "failed_attempt": {
+    "run": "artifacts/runs/workload-churn-01",
+    "phase": "validate_input",
+    "reason": "错误地用新缓存布局定位上游旧目录对象，失败并保留原始阶段记录；改为 DVC Output.cache_path 后成功"
+  },
+  "limitations": [
+    "容量核算不含真实文件系统元数据，非实盘压力测试",
+    "未实施对象到区段映射或 HDD 计时，R07 保持未完成"
+  ]
+}

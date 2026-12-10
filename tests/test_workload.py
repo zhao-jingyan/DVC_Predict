@@ -7,7 +7,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from dvc_predict.workload import Journal, application, labels, read_request
+from dvc_predict.workload import Journal, application, labels, read_request, select_versions
 
 
 def make_case(tmp_path, payload=b"abcdefghijk"):
@@ -93,3 +93,17 @@ def test_reference_labels_follow_active_version():
     assert labels(versions, "v1")["old"]["active_refs"] == ["v1"]
     with pytest.raises(ValueError):
         labels(versions, "v3")
+
+
+def test_churn_has_disjoint_replacements_and_shared_input():
+    files = {f"{number:03}.jpg": {"oid": str(number), "size": number + 1} for number in range(30)}
+    versions = select_versions(files, "churn")
+    old, new = set(versions["v1"]), set(versions["v2"])
+    assert len(old & new) == 24
+    assert old - new == {"000.jpg", "010.jpg", "020.jpg"}
+    assert new - old == {"001.jpg", "011.jpg", "021.jpg"}
+    assert old | new == set(files)
+    assert len(files) == 30
+    subset = select_versions(files, "subset")
+    assert set(subset["v1"]) == set(files)
+    assert set(subset["v2"]) < set(subset["v1"])
