@@ -27,5 +27,25 @@
   "disksim_cmake": {
     "url": "https://github.com/lccasagrande/DiskSim.git",
     "revision": "8ab52fefd5902338a2dc8d35e1ed645f6ad6d86f"
+  },
+  "disksim_x64": {
+    "url": "https://github.com/dmeister/disksim-4-0-x64.git",
+    "revision": "b2a7ef9da759b6df9438c96bab636aa1cfb36ecc",
+    "container_base": "dvc-predict-disksim:4.0",
+    "build": "成功",
+    "runtime_exitcode": 139,
+    "case": "synthsimpledisk",
+    "accepted": false,
+    "scope": "仅作候选环境比较；不是当前验收引擎"
+  },
+  "disksim_container": {
+    "recipe": "docker/disksim/Dockerfile",
+    "base_image": "debian:bullseye-slim@sha256:e5b6442dd2e9684cf5e87d8338b5968f3b348636fc0be6d7850a381e3731a2bd",
+    "debian_snapshot": "20250501T000000Z",
+    "platform": "linux/amd64",
+    "engine_bits": 32,
+    "runtime": "qemu-i386",
+    "image_id": "sha256:415a9291989ba9024a94ff8b5ea281abcb829b51b725ab687b908740b8024992",
+    "full_suite_passed": false
   }
 }

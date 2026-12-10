@@ -11,7 +11,7 @@
 1. 复用官方 `dvc.testing.benchmarks` 与 `dvc-bench` 数据，补充必要的对象清单、版本引用和访问观测。用于回答 DVC 语义和版本特征是否有效。
 2. 复用公开块轨迹，验证格式适配和通用请求行为。用于额外的 I/O 对照，不给其中的块地址编造 DVC 版本身份。
 
-HDD 成本优先接入 DiskSim。当前本机尚未编译运行成功，不能写成已具备模拟结果。先解决上游运行环境，不平行开发一套寻道、旋转和队列仿真器。
+HDD 成本优先接入 DiskSim。已在固定 Docker/Linux 环境构建并跑完上游 23 项验证，22 项通过，十项机械磁盘验证全部通过；`synthsimpledisk` 超过预设容差，完整验收仍未通过。当前没有 DVC 布局性能结果，不平行开发另一套寻道、旋转和队列仿真器。
 
 ## 数据与负载候选
 
@@ -48,18 +48,20 @@ MSR 验证从第三方公开镜像取得，不代表原始发布站授权变更�
 | --- | --- | --- |
 | DVC 官方 pytest fixtures / benchmarks | 仓库初始化、命令场景、已有数据、基准框架 | 已复用，避免自建同类 benchmark 框架 |
 | DVC `--cprofile-dump` / Python 调用观测 | 确定操作经过哪些源码函数 | 优先现有 profiler；小探针只补项目所需的对象与链接证据，不把函数调用当设备 I/O |
-| DiskSim 4.0 | HDD 几何、寻道、旋转、缓存、调度和请求重放 | 首选候选；尚待完成兼容构建和上游 validation |
+| DiskSim 4.0 | HDD 几何、寻道、旋转、缓存、调度和请求重放 | Docker 构建成功，上游验证 22/23；完整验收保留失败 |
 | fio | 读取或重放 I/O、以后做实盘负载 | 可用于后续实测，不把在 SSD 上运行 fio 说成模拟 HDD 机械成本 |
 | blktrace / blkparse、bcc / eBPF | Linux 上的块请求、文件访问采集 | 等 Linux 采集环境确定后选用，不在当前 macOS 上伪造块事件 |
 | libCacheSim | 缓存策略与命中率分析 | 需要缓存实验时再接入，不能替代 HDD 几何和对象布局模型 |
 
 ### DiskSim 的实际尝试
 
-已下载 CMU 4.0 原始包，并检查 WD 64 位修订、CMake fork；版本均记录在上游清单。本机 macOS ARM64 + Apple Clang 的原始 `make` 在 `libddbg/ddbg_trace.c` 的 `bit_zero`、`bit_setall` 未声明处失败。CMake fork 完成配置，但编译还遇到缺失的 `libs/diskmodel/modules` 目录及上述声明问题。
+已下载 CMU 4.0 原始包，并检查 WD 64 位修订、CMake fork 和 dmeister x64 fork，版本均记录在上游清单。macOS ARM64 + Apple Clang 的原始构建遇到缺失位向量宏等问题；后续原生尝试还发生运行崩溃。按用户要求，已停止原生适配，兼容处理统一放入 Docker。
 
-原始日志留在 `artifacts/upstream/disksim-cmu-build.log`、`disksim-build.log`、`disksim-cmake-build.log`。本机 Docker 命令存在，但 daemon 未运行；此次未启动 Docker、安装系统组件或修改上游源码。
+当前构建采用 CMU 原版 4.0、固定 Debian 镜像摘要和 2025-05-01 软件源快照，GCC 10.2.1 编译 32 位程序，显式使用 `qemu-i386` 执行。只补缺失的位向量宏和兼容编译／链接参数；不改机械模型。Docker Desktop 已启动；普通启动出现过 `unmarshaling start request: unexpected EOF`，以干净环境启动现有后端后恢复，未据此确定是哪个环境变量造成的。
 
-下一步先尝试有现成兼容补丁的版本或固定 Linux 构建环境，运行上游 `valid/runvalid` 后再接受该引擎。如果需要少量兼容补丁，单独记录补丁与验证；不因本机编译失败就宣称 DiskSim 不可用，更不立即重写其功能。
+两次完整运行的 23 项数值一致：22 项通过预设校验，`synthsimpledisk` 为 `13.711596ms`，高于上游约 `13.5ms` 的预设容差上界。重复单项和 SSE 浮点编译诊断仍为相同值，根因未确认。dmeister x64 fork 在同一 Linux 容器完成构建，但该用例运行崩溃，也没有接受为替代引擎。没有修改期望值、放宽容差或跳过失败项。
+
+复现步骤和边界见 [DiskSim 容器验证](DISKSIM.md)，完整摘要见 [`research/disksim_validation.json`](../research/disksim_validation.json)，诊断摘要见 [`research/disksim_diagnosis.json`](../research/disksim_diagnosis.json)。原始记录在忽略目录 `artifacts/runs/disksim-docker-03/`。验证脚本检查各项数值和退出码，当前整体返回 1；不能因原版 shell 脚本最后返回 0 就声称全部通过。下一步处理这项验收差异，再接正式布局实验。
 
 ### 后续适配必须保留的信息
 

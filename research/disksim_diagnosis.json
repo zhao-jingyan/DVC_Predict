@@ -1,0 +1,32 @@
+{
+  "checked_on": "2026-12-10",
+  "expected_response_ms": 13.5,
+  "absolute_tolerance_ms": 0.135,
+  "root_cause_confirmed": false,
+  "full_suite_repeated_same_values": true,
+  "runs": [
+    {
+      "name": "repeat",
+      "response_ms": 13.711596,
+      "device_service_ms": 9.5,
+      "output_sha256": "32bfe961c88560aab7c033018c1fc2e68e6946cc2a574924352610b5e8ba757c",
+      "extra_compiler_flags": ""
+    },
+    {
+      "name": "sse",
+      "response_ms": 13.711596,
+      "device_service_ms": 9.5,
+      "output_sha256": "6cc6c5f81b0e7b205449eefd8cbe87e97354610a9d2411fbf5fa988e499ffcd3",
+      "extra_compiler_flags": "-msse2 -mfpmath=sse"
+    }
+  ],
+  "x64_fork": {
+    "url": "https://github.com/dmeister/disksim-4-0-x64.git",
+    "revision": "b2a7ef9da759b6df9438c96bab636aa1cfb36ecc",
+    "container_base": "dvc-predict-disksim:4.0",
+    "build": "成功",
+    "runtime_exitcode": 139,
+    "case": "synthsimpledisk",
+    "accepted": false
+  }
+}

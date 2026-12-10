@@ -1,0 +1,448 @@
+{
+  "source_sha256": "399938e521f43fb0cdbb289e041ea2fe24641aae7a38806109fbd411fd40ced6",
+  "system": "Linux-6.10.14-linuxkit-x86_64-with-glibc2.31",
+  "binary_bits": 32,
+  "execution": "qemu-i386；只核对仿真数值，不采用宿主运行耗时",
+  "engine_sha256": "9603670f76330c357f0be296a9a3a90559d404af42168a1355570bd598468bb0",
+  "recipe_sha256": {
+    "Dockerfile": "398357fbc1c1bf8b683fc3e5529a3009a77cd7a02b2304d4841784e55d9e8ae8",
+    "compat.h": "642f46da6425fc7d22772638cd3b8a6c26b5378d970c58efd087fb335a3dacc6",
+    "validate.py": "3abb4ab4c6e2a84b57afaf2f33106448ccb24b0ea0da21589c9af8eb5977d1bc"
+  },
+  "validation_script_sha256": "3abb4ab4c6e2a84b57afaf2f33106448ccb24b0ea0da21589c9af8eb5977d1bc",
+  "upstream_runvalid_sha256": "d93bf49c499d92cc733492b8206570517f64a4fb68f895daeb76db564cb303bd",
+  "tolerance_rule": "RMS 绝对误差 <= 0.002；响应时间 <= max(0.05ms, 期望值的 1%)",
+  "cases": [
+    {
+      "name": "atlas_III",
+      "command": [
+        "../src/disksim",
+        "atlas_III.parv",
+        "/results/atlas_III.outv",
+        "validate",
+        "atlas_III.trace",
+        "0"
+      ],
+      "returncode": 0,
+      "rms_returncode": 0,
+      "metric": "rms",
+      "expected": 0.378,
+      "actual": 0.377952,
+      "absolute_tolerance": 0.002,
+      "passed": true
+    },
+    {
+      "name": "barracuda",
+      "command": [
+        "../src/disksim",
+        "barracuda.parv",
+        "/results/barracuda.outv",
+        "validate",
+        "barracuda.trace",
+        "0"
+      ],
+      "returncode": 0,
+      "rms_returncode": 0,
+      "metric": "rms",
+      "expected": 0.349,
+      "actual": 0.34757,
+      "absolute_tolerance": 0.002,
+      "passed": true
+    },
+    {
+      "name": "cheetah4LP",
+      "command": [
+        "../src/disksim",
+        "cheetah4LP.parv",
+        "/results/cheetah4LP.outv",
+        "validate",
+        "cheetah4LP.trace",
+        "0"
+      ],
+      "returncode": 0,
+      "rms_returncode": 0,
+      "metric": "rms",
+      "expected": 0.318,
+      "actual": 0.317972,
+      "absolute_tolerance": 0.002,
+      "passed": true
+    },
+    {
+      "name": "cheetah9LP",
+      "command": [
+        "../src/disksim",
+        "cheetah9LP.parv",
+        "/results/cheetah9LP.outv",
+        "validate",
+        "cheetah9LP.trace",
+        "0"
+      ],
+      "returncode": 0,
+      "rms_returncode": 0,
+      "metric": "rms",
+      "expected": 0.107,
+      "actual": 0.106906,
+      "absolute_tolerance": 0.002,
+      "passed": true
+    },
+    {
+      "name": "ibm18es",
+      "command": [
+        "../src/disksim",
+        "ibm18es.parv",
+        "/results/ibm18es.outv",
+        "validate",
+        "ibm18es.trace",
+        "0"
+      ],
+      "returncode": 0,
+      "rms_returncode": 0,
+      "metric": "rms",
+      "expected": 0.135,
+      "actual": 0.135884,
+      "absolute_tolerance": 0.002,
+      "passed": true
+    },
+    {
+      "name": "atlas10k",
+      "command": [
+        "../src/disksim",
+        "atlas10k.parv",
+        "/results/atlas10k.outv",
+        "validate",
+        "atlas10k.trace",
+        "0"
+      ],
+      "returncode": 0,
+      "rms_returncode": 0,
+      "metric": "rms",
+      "expected": 0.268,
+      "actual": 0.267721,
+      "absolute_tolerance": 0.002,
+      "passed": true
+    },
+    {
+      "name": "hp_c2247a",
+      "command": [
+        "../src/disksim",
+        "hp_c2247a.parv",
+        "/results/hp_c2247a.outv",
+        "validate",
+        "hp_c2247a.trace",
+        "0"
+      ],
+      "returncode": 0,
+      "rms_returncode": 0,
+      "metric": "rms",
+      "expected": 0.09,
+      "actual": 0.089931,
+      "absolute_tolerance": 0.002,
+      "passed": true
+    },
+    {
+      "name": "hp_c3323a",
+      "command": [
+        "../src/disksim",
+        "hp_c3323a.parv",
+        "/results/hp_c3323a.outv",
+        "validate",
+        "hp_c3323a.trace",
+        "0"
+      ],
+      "returncode": 0,
+      "rms_returncode": 0,
+      "metric": "rms",
+      "expected": 0.306,
+      "actual": 0.305653,
+      "absolute_tolerance": 0.002,
+      "passed": true
+    },
+    {
+      "name": "hp_c2490a",
+      "command": [
+        "../src/disksim",
+        "hp_c2490a.parv",
+        "/results/hp_c2490a.outv",
+        "validate",
+        "hp_c2490a.trace",
+        "0"
+      ],
+      "returncode": 0,
+      "rms_returncode": 0,
+      "metric": "rms",
+      "expected": 0.254,
+      "actual": 0.253762,
+      "absolute_tolerance": 0.002,
+      "passed": true
+    },
+    {
+      "name": "dec_rz26",
+      "command": [
+        "../src/disksim",
+        "dec_rz26.parv",
+        "/results/dec_rz26.outv",
+        "validate",
+        "dec_rz26.trace",
+        "0"
+      ],
+      "returncode": 0,
+      "rms_returncode": 0,
+      "metric": "rms",
+      "expected": 0.34,
+      "actual": 0.340367,
+      "absolute_tolerance": 0.002,
+      "passed": true
+    },
+    {
+      "name": "synthopen",
+      "command": [
+        "../src/disksim",
+        "synthopen.parv",
+        "/results/synthopen.outv",
+        "ascii",
+        "0",
+        "1"
+      ],
+      "returncode": 0,
+      "rms_returncode": null,
+      "metric": "response_time_ms",
+      "expected": 10.9,
+      "actual": 10.937386,
+      "absolute_tolerance": 0.109,
+      "passed": true
+    },
+    {
+      "name": "synthclosed",
+      "command": [
+        "../src/disksim",
+        "synthclosed.parv",
+        "/results/synthclosed.outv",
+        "ascii",
+        "0",
+        "1"
+      ],
+      "returncode": 0,
+      "rms_returncode": null,
+      "metric": "response_time_ms",
+      "expected": 87.6,
+      "actual": 87.819135,
+      "absolute_tolerance": 0.876,
+      "passed": true
+    },
+    {
+      "name": "synthmixed",
+      "command": [
+        "../src/disksim",
+        "synthmixed.parv",
+        "/results/synthmixed.outv",
+        "ascii",
+        "0",
+        "1"
+      ],
+      "returncode": 0,
+      "rms_returncode": null,
+      "metric": "response_time_ms",
+      "expected": 22.08,
+      "actual": 22.086628,
+      "absolute_tolerance": 0.2208,
+      "passed": true
+    },
+    {
+      "name": "synthraid5",
+      "command": [
+        "../src/disksim",
+        "synthraid5.parv",
+        "/results/synthraid5.outv",
+        "ascii",
+        "0",
+        "1"
+      ],
+      "returncode": 0,
+      "rms_returncode": null,
+      "metric": "response_time_ms",
+      "expected": 22.8,
+      "actual": 22.861326,
+      "absolute_tolerance": 0.228,
+      "passed": true
+    },
+    {
+      "name": "syntharrays",
+      "command": [
+        "../src/disksim",
+        "syntharrays.parv",
+        "/results/syntharrays.outv",
+        "ascii",
+        "0",
+        "1"
+      ],
+      "returncode": 0,
+      "rms_returncode": null,
+      "metric": "response_time_ms",
+      "expected": 34.3,
+      "actual": 34.272035,
+      "absolute_tolerance": 0.34299999999999997,
+      "passed": true
+    },
+    {
+      "name": "synthcachemem",
+      "command": [
+        "../src/disksim",
+        "synthcachemem.parv",
+        "/results/synthcachemem.outv",
+        "ascii",
+        "0",
+        "1"
+      ],
+      "returncode": 0,
+      "rms_returncode": null,
+      "metric": "response_time_ms",
+      "expected": 24.6,
+      "actual": 24.651367,
+      "absolute_tolerance": 0.24600000000000002,
+      "passed": true
+    },
+    {
+      "name": "synthcachedev",
+      "command": [
+        "../src/disksim",
+        "synthcachedev.parv",
+        "/results/synthcachedev.outv",
+        "ascii",
+        "0",
+        "1"
+      ],
+      "returncode": 0,
+      "rms_returncode": null,
+      "metric": "response_time_ms",
+      "expected": 28.9,
+      "actual": 28.939379,
+      "absolute_tolerance": 0.289,
+      "passed": true
+    },
+    {
+      "name": "synthsimpledisk",
+      "command": [
+        "../src/disksim",
+        "synthsimpledisk.parv",
+        "/results/synthsimpledisk.outv",
+        "ascii",
+        "0",
+        "1"
+      ],
+      "returncode": 0,
+      "rms_returncode": null,
+      "metric": "response_time_ms",
+      "expected": 13.5,
+      "actual": 13.711596,
+      "absolute_tolerance": 0.135,
+      "passed": false
+    },
+    {
+      "name": "3disks",
+      "command": [
+        "../src/disksim",
+        "3disks.parv",
+        "/results/3disks.outv",
+        "ascii",
+        "0",
+        "1"
+      ],
+      "returncode": 0,
+      "rms_returncode": null,
+      "metric": "response_time_ms",
+      "expected": 10.937,
+      "actual": 10.937386,
+      "absolute_tolerance": 0.10937,
+      "passed": true
+    },
+    {
+      "name": "3disks2",
+      "command": [
+        "../src/disksim",
+        "3disks2.parv",
+        "/results/3disks2.outv",
+        "ascii",
+        "0",
+        "1"
+      ],
+      "returncode": 0,
+      "rms_returncode": null,
+      "metric": "response_time_ms",
+      "expected": 10.937,
+      "actual": 10.937386,
+      "absolute_tolerance": 0.10937,
+      "passed": true
+    },
+    {
+      "name": "hplajw",
+      "command": [
+        "../src/disksim",
+        "hplajw.parv",
+        "/results/hplajw.outv",
+        "hpl",
+        "ajw.1week.srt",
+        "0"
+      ],
+      "returncode": 0,
+      "rms_returncode": null,
+      "metric": "response_time_ms",
+      "expected": 48.8,
+      "actual": 48.786646,
+      "absolute_tolerance": 0.488,
+      "passed": true
+    },
+    {
+      "name": "ascii",
+      "command": [
+        "../src/disksim",
+        "ascii.parv",
+        "/results/ascii.outv",
+        "ascii",
+        "stdin",
+        "0"
+      ],
+      "returncode": 0,
+      "rms_returncode": null,
+      "metric": "response_time_ms",
+      "expected": 13.8,
+      "actual": 13.766948,
+      "absolute_tolerance": 0.138,
+      "passed": true
+    },
+    {
+      "name": "syssim",
+      "command": [
+        "../src/syssim",
+        "cheetah4LP.parv",
+        "/results/syssim.outv",
+        "2676846"
+      ],
+      "returncode": 0,
+      "rms_returncode": null,
+      "metric": "response_time_ms",
+      "expected": 8.9,
+      "actual": 8.894719,
+      "absolute_tolerance": 0.08900000000000001,
+      "passed": true
+    }
+  ],
+  "passed": 22,
+  "total": 23,
+  "image_id": "sha256:415a9291989ba9024a94ff8b5ea281abcb829b51b725ab687b908740b8024992",
+  "image_platform": "linux/amd64",
+  "working_recipe_sha256": {
+    "Dockerfile": "398357fbc1c1bf8b683fc3e5529a3009a77cd7a02b2304d4841784e55d9e8ae8",
+    "compat.h": "642f46da6425fc7d22772638cd3b8a6c26b5378d970c58efd087fb335a3dacc6",
+    "validate.py": "3abb4ab4c6e2a84b57afaf2f33106448ccb24b0ea0da21589c9af8eb5977d1bc"
+  },
+  "packages_sha256": "0fa5cbfa967188f96ece1591d84a5f68d8eac8b4f622db86c6869b867a054d3e",
+  "compiler": "gcc (Debian 10.2.1-6) 10.2.1 20210110",
+  "checked_on": "2026-12-10",
+  "full_suite_passed": false,
+  "accepted_for_experiments": false,
+  "mechanical_drive_cases": {
+    "passed": 10,
+    "total": 10
+  },
+  "scope": "容器与验证基础设施可复现；完整验收仍失败，不据此发布 DVC 布局性能结论"
+}

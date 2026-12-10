@@ -24,7 +24,7 @@ R04 已有四种模式的文件身份、调用成功结果和内容校验；refl
 - [x] U01 调查公开 trace 与现有采集／仿真工具，明确 DVC 语义与块请求的区别。证据：`docs/TRACE_REUSE.md`。
 - [x] U02 固定并运行官方 DVC benchmark，避免复制已有基准框架。证据：`research/upstream.json`、`research/reuse_probe.json`，tiny 的 6 项原版测试通过。
 - [x] U03 实际验证 MSR 公开镜像和原始字段，记录来源与校验范围。证据：`scripts/probe_reuse.py`，仅检查下载前缀，不算正式 trace 实验。
-- [ ] U04 跑通现成 HDD 引擎及上游 validation，再接入 trace；优先解决 DiskSim 兼容环境，不另写机械成本引擎。
+- [ ] U04 跑通现成 HDD 引擎及上游 validation，再接入 trace。已完成 Docker 构建和 23 项运行，22 项通过、机械磁盘 10/10；`synthsimpledisk` 差异未解释，完整验收保持未完成。证据：`docs/DISKSIM.md`、`research/disksim_validation.json`。
 
 ## P0：test bench 建立
 
