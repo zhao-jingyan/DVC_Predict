@@ -1,0 +1,34 @@
+# 本地环境与编辑器文件
+.DS_Store
+.venv/
+venv/
+.idea/
+.vscode/
+.env
+.env.*
+!.env.example
+
+# Python 缓存与构建产物
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+
+# 大型实验输入、运行结果、模型与卷镜像
+data/
+artifacts/
+checkpoints/
+tmp/
+*.img
+*.qcow2
+*.pt
+*.pth
+
+# 本地 DVC 缓存与机器配置；版本元数据按需要正常跟踪
+.dvc/cache/
+.dvc/tmp/
+.dvc/config.local
