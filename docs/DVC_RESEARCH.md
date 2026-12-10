@@ -82,14 +82,24 @@ Git 保存版本元数据，DVC 本地缓存保存对象。本次机制实验未
 
 | 显式配置 | 本机观测 | 结论边界 |
 | --- | --- | --- |
-| copy | 不同 inode、工作文件可写；恢复时从缓存到工作目录临时文件的 reflink 调用成功 | 配置 copy 不能证明物理区段完全独立 |
+| copy | 不同 inode、工作文件可写；恢复时从缓存到工作目录临时文件的 reflink 调用成功 | APFS 映射显示工作文件与缓存共享同一设备字节范围 |
 | hardlink | 相同设备号和 inode、链接数为 2，工作文件只读 | 文件身份层面，工作目录和缓存引用同一对象 |
 | symlink | 工作文件为符号链接，指向缓存哈希路径，跟随后的身份一致 | 文件访问解析到缓存对象；迁移要考虑路径引用 |
-| reflink | 不同 inode、工作文件可写，reflink 调用成功 | clone API 已执行，未取得物理共享区段映射 |
+| reflink | 不同 inode、工作文件可写，reflink 调用成功 | APFS 映射显示工作文件与缓存共享同一设备字节范围 |
 
-源码解释：`dvc_objects/fs/utils.py:154 copyfile` 优先尝试 `system.reflink`；Darwin 的 `dvc_objects/fs/system.py:86 reflink` 调用 `clonefile`。探针保留 source、target 和成功／errno，避免把一次尝试调用当成成功。
+区段证据：对真实 DVC 最终版本中的 12 对工作文件和缓存文件，使用 macOS `F_LOG2PHYS_EXT` 查询文件偏移到设备字节偏移的映射；每对查询前后映射稳定，内容 MD5 与 DVC 对象 ID 一致。四种配置下，工作路径与缓存路径报告的映射范围均相同。hardlink 共享 inode；symlink 打开后直接落到缓存路径；copy/reflink 是不同 inode 但映射范围相同。独立克隆对照也观察到：写入 clone 后源文件 hash 和映射不变，clone 的映射偏移变化，符合写时复制。
 
-内容校验读取了工作文件，但这些读取属于验证活动，不标成应用热度。当前没有采集 OS 缓存命中或块设备请求，不能据此计算磁头移动、证明物理连续性，或把 SSD 访问当 HDD 测量。
+源码解释：`dvc_objects/fs/utils.py:154 copyfile` 优先尝试 `system.reflink`；Darwin 的 `dvc_objects/fs/system.py:86 reflink` 调用 `clonefile`。因此本次 APFS 上，配置为 `copy` 也观察到共享的区段映射，cache.type 的名字不保证底层分配方式。原始逐文件映射与对照位于忽略的运行目录；简表和原始记录校验和见 `research/dvc_extent_observations.json`。
+
+边界：`F_LOG2PHYS_EXT` 提供文件系统报告的设备字节映射，不是 SSD NAND 芯片上的物理地址，也不是块层读取 trace。探针为计算 MD5 读取了文件，但该读取可能命中页缓存，不标成应用访问热度。不能据此计算磁头移动，或把 SSD 访问当 HDD 测量。实际读取的文件描述符通过 `F_GETPATH` 核对：hardlink/copy/reflink 打开工作文件路径，symlink 解析到缓存对象路径。
+
+在 macOS 上复现区段核对（`research-new` 应先由上面的 DVC 调研命令生成）：
+
+```bash
+uv run dvc-predict extents --run artifacts/runs/research-new --output artifacts/runs/extents-new
+```
+
+API 与结构布局核对本机 SDK 的 `sys/fcntl.h`：`F_GETPATH=50`、`F_LOG2PHYS_EXT=65`，`log2phys` 使用 `pack(4)`，输入为文件偏移和查询长度，输出为设备偏移和连续长度。探针只查询本次隔离实验的文件，克隆写入对照另建文件，不修改已有 DVC 缓存或版本。
 
 ## 固定版本源码路径
 
@@ -124,7 +134,7 @@ Git 保存版本元数据，DVC 本地缓存保存对象。本次机制实验未
 - 复用官方场景采集应用与维护访问，生成标明采集层的事件。
 - 接入统一空间池；当前没有活跃读取经过受控模拟布局的证据。
 - 跑通现成 HDD 引擎后验证空间压力与布局影响（R07）。
-- reflink 物理共享区段尚未验证，因此完整 R04 保持未勾选。
+- 已完成本机 APFS 场景中四种配置的设备区段核对，R04 勾选；结果不外推到其他文件系统或 HDD。
 - 得到布局成本结果后完成方向结论与汇报（R08）。
 
 ## 官方资料入口

@@ -1,0 +1,173 @@
+{
+  "system": "macOS-27.2.1-arm64-arm-64bit",
+  "packages": {
+    "dvc": "3.67.1",
+    "dvc-data": "3.18.3",
+    "dvc-objects": "5.3.1"
+  },
+  "probe_sha256": "e65087e8274697fe32a315529731af5e8c46d2b0b49dbfd8bbb522ed7600336d",
+  "api": "F_LOG2PHYS_EXT / F_GETPATH / fstat / 同一文件描述符读取并校验 MD5",
+  "scope": "文件系统报告的设备字节映射，不是 SSD NAND 物理地址或块设备 I/O trace",
+  "read_scope": "校验读取；可能命中页缓存，不当作应用热度或设备实际读取",
+  "raw_sha256": "7ed052bc7826deb1d2cc06796525d322c6f9abed1f2b062b0f6633a0ca552136",
+  "snapshot_sha256": {
+    "copy": "139335fcec867d69d49326663b35eca9ce263425dabbd036e11003763fe71a69",
+    "hardlink": "3722382aee2c1ce0eb85b5a1ccc2d3d8463f7db1d6efc6a59b16531847f14cb4",
+    "symlink": "086bad0a8e72138564dc6f92b7787a5b84021f8bde84a9902f4a1f9ef7644048",
+    "reflink": "b49f757b9cb304bd572cea247234064b321cd7a37f7185514ea6191530f595f0"
+  },
+  "files": [
+    {
+      "mode": "copy",
+      "file": "alpha.bin",
+      "oid": "2faf43980e924c02cf23c0efaa27844d",
+      "read_bytes": 32768,
+      "same_inode_and_device": false,
+      "same_device_ranges": true,
+      "fd_path_is_cache_path": false,
+      "workspace_extent_count": 1,
+      "cache_extent_count": 1,
+      "content_matches_recorded_version": true
+    },
+    {
+      "mode": "copy",
+      "file": "beta.bin",
+      "oid": "9a225e83d9f27807306283b62a2bdf2b",
+      "read_bytes": 65536,
+      "same_inode_and_device": false,
+      "same_device_ranges": true,
+      "fd_path_is_cache_path": false,
+      "workspace_extent_count": 1,
+      "cache_extent_count": 1,
+      "content_matches_recorded_version": true
+    },
+    {
+      "mode": "copy",
+      "file": "shared.bin",
+      "oid": "c80474ee1ae9986b031fc6cc4ac02e1a",
+      "read_bytes": 8192,
+      "same_inode_and_device": false,
+      "same_device_ranges": true,
+      "fd_path_is_cache_path": false,
+      "workspace_extent_count": 1,
+      "cache_extent_count": 1,
+      "content_matches_recorded_version": true
+    },
+    {
+      "mode": "hardlink",
+      "file": "alpha.bin",
+      "oid": "2faf43980e924c02cf23c0efaa27844d",
+      "read_bytes": 32768,
+      "same_inode_and_device": true,
+      "same_device_ranges": true,
+      "fd_path_is_cache_path": false,
+      "workspace_extent_count": 1,
+      "cache_extent_count": 1,
+      "content_matches_recorded_version": true
+    },
+    {
+      "mode": "hardlink",
+      "file": "beta.bin",
+      "oid": "9a225e83d9f27807306283b62a2bdf2b",
+      "read_bytes": 65536,
+      "same_inode_and_device": true,
+      "same_device_ranges": true,
+      "fd_path_is_cache_path": false,
+      "workspace_extent_count": 1,
+      "cache_extent_count": 1,
+      "content_matches_recorded_version": true
+    },
+    {
+      "mode": "hardlink",
+      "file": "shared.bin",
+      "oid": "c80474ee1ae9986b031fc6cc4ac02e1a",
+      "read_bytes": 8192,
+      "same_inode_and_device": true,
+      "same_device_ranges": true,
+      "fd_path_is_cache_path": false,
+      "workspace_extent_count": 1,
+      "cache_extent_count": 1,
+      "content_matches_recorded_version": true
+    },
+    {
+      "mode": "symlink",
+      "file": "alpha.bin",
+      "oid": "2faf43980e924c02cf23c0efaa27844d",
+      "read_bytes": 32768,
+      "same_inode_and_device": true,
+      "same_device_ranges": true,
+      "fd_path_is_cache_path": true,
+      "workspace_extent_count": 1,
+      "cache_extent_count": 1,
+      "content_matches_recorded_version": true
+    },
+    {
+      "mode": "symlink",
+      "file": "beta.bin",
+      "oid": "9a225e83d9f27807306283b62a2bdf2b",
+      "read_bytes": 65536,
+      "same_inode_and_device": true,
+      "same_device_ranges": true,
+      "fd_path_is_cache_path": true,
+      "workspace_extent_count": 1,
+      "cache_extent_count": 1,
+      "content_matches_recorded_version": true
+    },
+    {
+      "mode": "symlink",
+      "file": "shared.bin",
+      "oid": "c80474ee1ae9986b031fc6cc4ac02e1a",
+      "read_bytes": 8192,
+      "same_inode_and_device": true,
+      "same_device_ranges": true,
+      "fd_path_is_cache_path": true,
+      "workspace_extent_count": 1,
+      "cache_extent_count": 1,
+      "content_matches_recorded_version": true
+    },
+    {
+      "mode": "reflink",
+      "file": "alpha.bin",
+      "oid": "2faf43980e924c02cf23c0efaa27844d",
+      "read_bytes": 32768,
+      "same_inode_and_device": false,
+      "same_device_ranges": true,
+      "fd_path_is_cache_path": false,
+      "workspace_extent_count": 1,
+      "cache_extent_count": 1,
+      "content_matches_recorded_version": true
+    },
+    {
+      "mode": "reflink",
+      "file": "beta.bin",
+      "oid": "9a225e83d9f27807306283b62a2bdf2b",
+      "read_bytes": 65536,
+      "same_inode_and_device": false,
+      "same_device_ranges": true,
+      "fd_path_is_cache_path": false,
+      "workspace_extent_count": 1,
+      "cache_extent_count": 1,
+      "content_matches_recorded_version": true
+    },
+    {
+      "mode": "reflink",
+      "file": "shared.bin",
+      "oid": "c80474ee1ae9986b031fc6cc4ac02e1a",
+      "read_bytes": 8192,
+      "same_inode_and_device": false,
+      "same_device_ranges": true,
+      "fd_path_is_cache_path": false,
+      "workspace_extent_count": 1,
+      "cache_extent_count": 1,
+      "content_matches_recorded_version": true
+    }
+  ],
+  "cow_control": {
+    "shared_before_write": true,
+    "same_inode": false,
+    "source_hash_preserved": true,
+    "clone_hash_changed": true,
+    "first_device_offset_changed": true,
+    "source_mapping_preserved": true
+  }
+}

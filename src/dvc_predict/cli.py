@@ -16,8 +16,15 @@ def main() -> None:
         choices=["copy", "hardlink", "symlink", "reflink"],
         default=["copy", "hardlink", "symlink", "reflink"],
     )
+    extents = commands.add_parser("extents", help="在 macOS 上核对已有 DVC 实验的设备区段")
+    extents.add_argument("--run", type=Path, required=True)
+    extents.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if args.command == "research":
         from .research import research
 
         research(args.output, args.modes, instrument=not args.plain)
+    elif args.command == "extents":
+        from .extents import probe
+
+        probe(args.run, args.output)
