@@ -1,0 +1,193 @@
+{
+  "environment": {
+    "python": "3.11.14",
+    "system": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "packages": {
+      "dvc": "3.67.1",
+      "dvc-data": "3.18.3",
+      "dvc-objects": "5.3.1",
+      "fsspec": "2026.9.0",
+      "scmrepo": "3.6.2",
+      "PyYAML": "6.0.4"
+    },
+    "git": "git version 2.51.0",
+    "storage": {
+      "FilesystemType": "apfs",
+      "FilesystemName": "APFS",
+      "SolidState": true,
+      "DeviceInternal": null,
+      "BusProtocol": "Apple Fabric",
+      "AllocationBlockSize": null,
+      "DeviceBlockSize": 4096
+    }
+  },
+  "modes": [
+    {
+      "mode": "copy",
+      "v1_objects": 4,
+      "v2_objects": 6,
+      "shared_data_objects": [
+        "9a225e83d9f27807306283b62a2bdf2b",
+        "c80474ee1ae9986b031fc6cc4ac02e1a"
+      ],
+      "historical_only_data_objects": [
+        "cb9e7b3a8017de01ba0ca14c35d31730"
+      ],
+      "gc_workspace_removed": [
+        "4d8e86343164c0bc7c87117366f2d6dc.dir",
+        "cb9e7b3a8017de01ba0ca14c35d31730"
+      ],
+      "v1_restore_verified": true,
+      "v2_restore_verified": true,
+      "workspace_gc_breaks_v1_restore": true,
+      "checkout_after_gc_returncode": 255,
+      "checkout_after_gc_content_matches": {
+        "alpha.bin": false,
+        "beta.bin": false,
+        "shared.bin": false
+      },
+      "link_observation": {
+        "oid": "2faf43980e924c02cf23c0efaa27844d",
+        "size": 32768,
+        "nlink": 1,
+        "symlink": false,
+        "link_target": null,
+        "same_inode_as_cache": false,
+        "read_only": false
+      },
+      "reflink_extent_sharing": "未采集物理区段映射；函数调用不等于区段映射",
+      "raw_sha256": {
+        "commands.json": "672f59cce7758bb8dfd49341ff288e35aa5e7fb36cdcadda871b0a9cc77dd117",
+        "snapshots.json": "139335fcec867d69d49326663b35eca9ce263425dabbd036e11003763fe71a69"
+      },
+      "successful_reflink_calls": 9,
+      "final_v2_verified": true
+    },
+    {
+      "mode": "hardlink",
+      "v1_objects": 4,
+      "v2_objects": 6,
+      "shared_data_objects": [
+        "9a225e83d9f27807306283b62a2bdf2b",
+        "c80474ee1ae9986b031fc6cc4ac02e1a"
+      ],
+      "historical_only_data_objects": [
+        "cb9e7b3a8017de01ba0ca14c35d31730"
+      ],
+      "gc_workspace_removed": [
+        "4d8e86343164c0bc7c87117366f2d6dc.dir",
+        "cb9e7b3a8017de01ba0ca14c35d31730"
+      ],
+      "v1_restore_verified": true,
+      "v2_restore_verified": true,
+      "workspace_gc_breaks_v1_restore": true,
+      "checkout_after_gc_returncode": 255,
+      "checkout_after_gc_content_matches": {
+        "alpha.bin": false,
+        "beta.bin": false,
+        "shared.bin": false
+      },
+      "link_observation": {
+        "oid": "2faf43980e924c02cf23c0efaa27844d",
+        "size": 32768,
+        "nlink": 2,
+        "symlink": false,
+        "link_target": null,
+        "same_inode_as_cache": true,
+        "read_only": true
+      },
+      "reflink_extent_sharing": "未采集物理区段映射；函数调用不等于区段映射",
+      "raw_sha256": {
+        "commands.json": "dcc621ad707f84296d9ac40d7523b14220fcd04879839efbfe6abd22a72ba26e",
+        "snapshots.json": "3722382aee2c1ce0eb85b5a1ccc2d3d8463f7db1d6efc6a59b16531847f14cb4"
+      },
+      "successful_reflink_calls": 5,
+      "final_v2_verified": true
+    },
+    {
+      "mode": "symlink",
+      "v1_objects": 4,
+      "v2_objects": 6,
+      "shared_data_objects": [
+        "9a225e83d9f27807306283b62a2bdf2b",
+        "c80474ee1ae9986b031fc6cc4ac02e1a"
+      ],
+      "historical_only_data_objects": [
+        "cb9e7b3a8017de01ba0ca14c35d31730"
+      ],
+      "gc_workspace_removed": [
+        "4d8e86343164c0bc7c87117366f2d6dc.dir",
+        "cb9e7b3a8017de01ba0ca14c35d31730"
+      ],
+      "v1_restore_verified": true,
+      "v2_restore_verified": true,
+      "workspace_gc_breaks_v1_restore": true,
+      "checkout_after_gc_returncode": 0,
+      "checkout_after_gc_content_matches": {
+        "alpha.bin": false,
+        "beta.bin": true,
+        "shared.bin": true
+      },
+      "link_observation": {
+        "oid": "2faf43980e924c02cf23c0efaa27844d",
+        "size": 32768,
+        "nlink": 1,
+        "symlink": true,
+        "link_target": ".dvc/cache/files/md5/2f/af43980e924c02cf23c0efaa27844d",
+        "same_inode_as_cache": true,
+        "read_only": true
+      },
+      "reflink_extent_sharing": "未采集物理区段映射；函数调用不等于区段映射",
+      "raw_sha256": {
+        "commands.json": "653aeb60ff540912ab8fffd18ec73b12c3f7a94462437856dfea9ac958dbe684",
+        "snapshots.json": "086bad0a8e72138564dc6f92b7787a5b84021f8bde84a9902f4a1f9ef7644048"
+      },
+      "successful_reflink_calls": 5,
+      "final_v2_verified": true
+    },
+    {
+      "mode": "reflink",
+      "v1_objects": 4,
+      "v2_objects": 6,
+      "shared_data_objects": [
+        "9a225e83d9f27807306283b62a2bdf2b",
+        "c80474ee1ae9986b031fc6cc4ac02e1a"
+      ],
+      "historical_only_data_objects": [
+        "cb9e7b3a8017de01ba0ca14c35d31730"
+      ],
+      "gc_workspace_removed": [
+        "4d8e86343164c0bc7c87117366f2d6dc.dir",
+        "cb9e7b3a8017de01ba0ca14c35d31730"
+      ],
+      "v1_restore_verified": true,
+      "v2_restore_verified": true,
+      "workspace_gc_breaks_v1_restore": true,
+      "checkout_after_gc_returncode": 255,
+      "checkout_after_gc_content_matches": {
+        "alpha.bin": false,
+        "beta.bin": false,
+        "shared.bin": false
+      },
+      "link_observation": {
+        "oid": "2faf43980e924c02cf23c0efaa27844d",
+        "size": 32768,
+        "nlink": 1,
+        "symlink": false,
+        "link_target": null,
+        "same_inode_as_cache": false,
+        "read_only": false
+      },
+      "reflink_extent_sharing": "未采集物理区段映射；函数调用不等于区段映射",
+      "raw_sha256": {
+        "commands.json": "f5f0faf66ee7b66e27d2333c543328b44767a06ac0384d374cd01a6a4adc44f0",
+        "snapshots.json": "b49f757b9cb304bd572cea247234064b321cd7a37f7185514ea6191530f595f0"
+      },
+      "successful_reflink_calls": 9,
+      "final_v2_verified": true
+    }
+  ],
+  "plain_hardlink_matches_instrumented": true,
+  "scope": "机制与文件身份观测；未采集设备 I/O，未测量 HDD 性能"
+}

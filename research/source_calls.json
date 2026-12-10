@@ -1,0 +1,158 @@
+[
+  {
+    "module": "dvc.output",
+    "function": "Output.add",
+    "line": 1362,
+    "source_sha256": "415195c1614497b78c0d3338feb081023fd78ffce5ae38a90cea734083e0563b"
+  },
+  {
+    "module": "dvc.repo.add",
+    "function": "add",
+    "line": 190,
+    "source_sha256": "f868e09182475da54d0591685f90c4ef5c0f751246f59922c250eee10629cee9"
+  },
+  {
+    "module": "dvc.repo.checkout",
+    "function": "checkout",
+    "line": 109,
+    "source_sha256": "19444b71d875cd97f11c8454b15eb74bb1eee775ea744344abd4213fdd2ad272"
+  },
+  {
+    "module": "dvc.repo.gc",
+    "function": "gc",
+    "line": 54,
+    "source_sha256": "ec3579a874d24fa1d9aaab09392eaf10819c850ac1940bc7782ecc65691b3268"
+  },
+  {
+    "module": "dvc.repo.scm_context",
+    "function": "SCMContext.add",
+    "line": 43,
+    "source_sha256": "9a20404e2c0e180b26ae2bb4d88d9fce9cfa0720d611b6390bd628a15b251fd5"
+  },
+  {
+    "module": "dvc_data.hashfile.build",
+    "function": "_build_tree",
+    "line": 241,
+    "source_sha256": "a29e70eb295f2de7d1aff912521d52d034322479cc373f81a9d8350f31a21980"
+  },
+  {
+    "module": "dvc_data.hashfile.build",
+    "function": "build",
+    "line": 378,
+    "source_sha256": "a29e70eb295f2de7d1aff912521d52d034322479cc373f81a9d8350f31a21980"
+  },
+  {
+    "module": "dvc_data.hashfile.checkout",
+    "function": "_checkout_file",
+    "line": 95,
+    "source_sha256": "bac4d356a363b905dff323fb3c83721bdbc05dad11924c3b595c1d2eef1ae3e4"
+  },
+  {
+    "module": "dvc_data.hashfile.checkout",
+    "function": "checkout",
+    "line": 358,
+    "source_sha256": "bac4d356a363b905dff323fb3c83721bdbc05dad11924c3b595c1d2eef1ae3e4"
+  },
+  {
+    "module": "dvc_data.hashfile.db",
+    "function": "HashFileDB.add",
+    "line": 74,
+    "source_sha256": "8c56ab6cb7ea818bc8d6383e775055269186950156ac889b9003136d4fc825fd"
+  },
+  {
+    "module": "dvc_data.hashfile.db.local",
+    "function": "LocalHashFileDB.unprotect",
+    "line": 106,
+    "source_sha256": "087defc329f7dc0f49cc70bb209636965789f1c467a8feca726fcad7e091a468"
+  },
+  {
+    "module": "dvc_data.hashfile.db.reference",
+    "function": "ReferenceHashFileDB.add",
+    "line": 32,
+    "source_sha256": "e5504accbc8045538b169542db24bacd0f75d0943aa676b237ed01726bff096b"
+  },
+  {
+    "module": "dvc_data.hashfile.gc",
+    "function": "gc",
+    "line": 12,
+    "source_sha256": "eead7e96a5e645d4a23ee9f6c50d25edea9b989c917a168699ddfbdf4d424505"
+  },
+  {
+    "module": "dvc_data.hashfile.transfer",
+    "function": "transfer",
+    "line": 175,
+    "source_sha256": "0b9beab06fa5d2013a5293a2d325b831f92abfe632657fa511ab8401b116918d"
+  },
+  {
+    "module": "dvc_data.hashfile.tree",
+    "function": "Tree.add",
+    "line": 68,
+    "source_sha256": "6467b8b55626e6082c312369f9662161021c8ed2372582957cff2e24b8cb9341"
+  },
+  {
+    "module": "dvc_objects.fs.base",
+    "function": "FileSystem.reflink",
+    "line": 480,
+    "source_sha256": "90ebb1186aa909284dd2040beea5048125ced99d96bb8ac4b762769fb92ced01"
+  },
+  {
+    "module": "dvc_objects.fs.base",
+    "function": "FileSystem.symlink",
+    "line": 466,
+    "source_sha256": "90ebb1186aa909284dd2040beea5048125ced99d96bb8ac4b762769fb92ced01"
+  },
+  {
+    "module": "dvc_objects.fs.generic",
+    "function": "_link",
+    "line": 52,
+    "source_sha256": "e773eddc651e648f6cec323a2c35c196ee523fe45cc6634255c37b4c413bb03b"
+  },
+  {
+    "module": "dvc_objects.fs.generic",
+    "function": "_try_links",
+    "line": 267,
+    "source_sha256": "e773eddc651e648f6cec323a2c35c196ee523fe45cc6634255c37b4c413bb03b"
+  },
+  {
+    "module": "dvc_objects.fs.generic",
+    "function": "copy",
+    "line": 69,
+    "source_sha256": "e773eddc651e648f6cec323a2c35c196ee523fe45cc6634255c37b4c413bb03b"
+  },
+  {
+    "module": "dvc_objects.fs.generic",
+    "function": "transfer",
+    "line": 312,
+    "source_sha256": "e773eddc651e648f6cec323a2c35c196ee523fe45cc6634255c37b4c413bb03b"
+  },
+  {
+    "module": "dvc_objects.fs.local",
+    "function": "FsspecLocalFileSystem.reflink",
+    "line": 165,
+    "source_sha256": "64d25a3b75a579632ba8ee5b5dc8538314924ebc44a6abca12447212c2abb6b4"
+  },
+  {
+    "module": "dvc_objects.fs.local",
+    "function": "FsspecLocalFileSystem.symlink",
+    "line": 133,
+    "source_sha256": "64d25a3b75a579632ba8ee5b5dc8538314924ebc44a6abca12447212c2abb6b4"
+  },
+  {
+    "module": "dvc_objects.fs.system",
+    "function": "hardlink",
+    "line": 18,
+    "source_sha256": "0b8abab2c15af27b0e2dfbaa55055913e4fae48202a2f7c9d1f803851f8d12b6"
+  },
+  {
+    "module": "dvc_objects.fs.system",
+    "function": "reflink",
+    "line": 86,
+    "source_sha256": "0b8abab2c15af27b0e2dfbaa55055913e4fae48202a2f7c9d1f803851f8d12b6"
+  },
+  {
+    "module": "dvc_objects.fs.utils",
+    "function": "copyfile",
+    "line": 154,
+    "source_sha256": "69e78eb3d55d5e0c01c58c22d5d9e99a73135909976c66bbc74e3540dc49b428"
+  }
+]

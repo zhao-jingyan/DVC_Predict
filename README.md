@@ -2,7 +2,19 @@
 
 面向 DVC 版本化数据的预测式空间分配。课程项目，计划由两人完成：一周确认方向并汇报，两周开发与实验。
 
-**当前状态：项目规划。** 本仓库尚未实现 DVC 改造、test bench 或预测分配器，也没有 DVC 性能提升结果。之前讨论过的 HDD 成本模拟只说明实验动机，不能作为本项目已经有效的证据。
+**当前状态：已开始 DVC 调研与上游复用验证。** 已固定依赖、跑通四种链接模式的版本保存与恢复，并通过官方 tiny 数据集的 6 项 add/checkout 测试。尚未实现 test bench、在线 DVC 存储适配或预测分配器，也没有性能提升结果。
+
+当前没有 HDD，主路线为“真实 DVC 操作与访问采集 + 现成 HDD 引擎仿真”。公开 trace 和已有工具优先复用，模拟结果与 SSD 上的流程计时分别报告；真实 HDD 实测作为增强证据。
+
+## 当前可运行的验证
+
+```bash
+uv sync --locked
+uv run python scripts/probe_reuse.py --output artifacts/runs/reuse-new
+uv run dvc-predict research --output artifacts/runs/research-new
+```
+
+需要 Git、uv，以及可供 uv 使用的 Python 3.11。输出目录必须不存在。第一条验证命令下载官方 tiny 数据并运行上游测试，也检查 MSR 公开镜像的 1 MiB 前缀；第二条验证 DVC 对象、版本、链接与清理行为。大型输入和原始记录位于忽略的 `artifacts/`。
 
 ## 我们要解决什么问题
 
@@ -41,6 +53,7 @@ DVC 项目可能需要在本地保留多个数据版本。当前实验使用的�
 - [TODO](TODO.md)：可以直接执行的任务和验收要求。
 - [Test bench 设计](docs/TEST_BENCH.md)：请求、布局、成本和数据校验。
 - [DVC 调研清单](docs/DVC_RESEARCH.md)：需要读清楚的机制和证据。
+- [公开轨迹与工具复用](docs/TRACE_REUSE.md)：候选数据、实际验证记录、现成工具选择与未解决的问题。
 - [DVC 改造方案](docs/DVC_INTEGRATION.md)：接入路径、接口和存储边界。
 - [对照实验协议](docs/EXPERIMENTS.md)：基线、负载、指标和公平性要求。
 

@@ -8,14 +8,23 @@
 
 ## P0：DVC 调研与问题确认
 
-- [ ] R01 固定 DVC 与关键依赖版本，记录操作系统、文件系统和设备类型。
-- [ ] R02 用最小项目走通 add、修改、记录版本、checkout 和历史恢复，保留命令与对象变化记录。
-- [ ] R03 画清工作目录、缓存、版本元数据和对象 ID 的关系，识别共享对象。
+- [x] R01 固定 DVC 与关键依赖版本，记录操作系统、文件系统和设备类型。证据：`uv.lock`、`research/dvc_observations.json`。
+- [x] R02 用最小项目走通 add、修改、记录版本、checkout 和历史恢复，保留命令与对象变化记录。证据：`dvc-predict research`、`docs/DVC_RESEARCH.md`。
+- [x] R03 画清工作目录、缓存、版本元数据和对象 ID 的关系，识别共享对象。证据：`docs/DVC_RESEARCH.md` 对象关系图与 ID 表。
 - [ ] R04 核实 copy、hardlink、symlink、reflink 的实际行为，确认当前数据读取落到哪里。
-- [ ] R05 找到保存、切换版本、读取和清理的关键源码路径，记录版本和函数位置。
-- [ ] R06 确定历史保留集合、活跃集合和共享对象的标注规则；身份标签与观测热度分开记录。
+- [x] R05 找到保存、切换版本、读取和清理的关键源码路径，记录版本和函数位置。证据：`research/source_calls.json`；应用直接读文件的路径边界见调研报告。
+- [x] R06 确定历史保留集合、活跃集合和共享对象的标注规则；身份标签与观测热度分开记录。规则见 `docs/DVC_RESEARCH.md`，热度采集尚未实现。
 - [ ] R07 验证空间压力和布局差异是否会影响所选活跃负载。若不成立，记录原因并调整场景。
 - [ ] R08 形成 [DVC 调研报告](docs/DVC_RESEARCH.md) 中要求的证据，完成方向汇报。
+
+R04 已有四种模式的文件身份、调用成功结果和内容校验；reflink 物理共享区段仍未验证。当前没有 HDD，R07 先按已批准的 HDD 模型仿真路线验证，实盘留在 P1。
+
+## P0：公开轨迹与工具复用
+
+- [x] U01 调查公开 trace 与现有采集／仿真工具，明确 DVC 语义与块请求的区别。证据：`docs/TRACE_REUSE.md`。
+- [x] U02 固定并运行官方 DVC benchmark，避免复制已有基准框架。证据：`research/upstream.json`、`research/reuse_probe.json`，tiny 的 6 项原版测试通过。
+- [x] U03 实际验证 MSR 公开镜像和原始字段，记录来源与校验范围。证据：`scripts/probe_reuse.py`，仅检查下载前缀，不算正式 trace 实验。
+- [ ] U04 跑通现成 HDD 引擎及上游 validation，再接入 trace；优先解决 DiskSim 兼容环境，不另写机械成本引擎。
 
 ## P0：test bench 建立
 
