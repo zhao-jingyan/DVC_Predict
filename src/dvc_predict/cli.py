@@ -19,6 +19,9 @@ def main() -> None:
     extents = commands.add_parser("extents", help="在 macOS 上核对已有 DVC 实验的设备区段")
     extents.add_argument("--run", type=Path, required=True)
     extents.add_argument("--output", type=Path, required=True)
+    workload = commands.add_parser("capture", help="使用官方 small 采集 DVC 版本和应用逻辑读取")
+    workload.add_argument("--bench", type=Path, default=Path("artifacts/upstream/dvc-bench"))
+    workload.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if args.command == "research":
         from .research import research
@@ -28,3 +31,7 @@ def main() -> None:
         from .extents import probe
 
         probe(args.run, args.output)
+    elif args.command == "capture":
+        from .workload import capture
+
+        capture(args.bench, args.output)

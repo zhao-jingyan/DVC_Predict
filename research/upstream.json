@@ -8,6 +8,12 @@
     "dataset_bytes": 17637746,
     "dataset_files": 14
   },
+  "dvc_bench_small": {
+    "dataset": "small",
+    "dataset_oid": "dd6db8e6668087827e32a45fd903c719.dir",
+    "dataset_bytes": 93108255,
+    "dataset_files": 2226
+  },
   "msr_cambridge": {
     "catalog": "https://github.com/cacheMon/cache_dataset",
     "url": "https://cache-datasets.s3.amazonaws.com/cache_dataset_txt/2008_msr/msr-cambridge1.tar",

@@ -125,12 +125,14 @@ class ResearchRun:
                 if oid.endswith(".dir"):
                     objects[oid]["entries"] = json.loads(payload)
         files = {}
-        for file in sorted((self.repo / "data").glob("*")):
+        for file in sorted((self.repo / "data").rglob("*")):
+            if not file.is_file():
+                continue
             payload = file.read_bytes()
             oid = digest(payload)
             cache = root / oid[:2] / oid[2:]
             file_stat = file.stat()
-            files[file.name] = {
+            files[file.relative_to(self.repo / "data").as_posix()] = {
                 "oid": oid,
                 "size": len(payload),
                 "inode": file_stat.st_ino,
@@ -147,13 +149,16 @@ class ResearchRun:
         write_json(self.path / "snapshots.json", self.snapshots)
         return result
 
-    def execute(self) -> dict:
+    def initialize(self) -> None:
         self.run("git", "init", "-b", "main")
         self.run("git", "config", "user.name", "DVC 实验")
         self.run("git", "config", "user.email", "experiment@example.invalid")
         self.run("dvc", "init")
         self.run("dvc", "config", "cache.type", self.mode)
         self.run("dvc", "config", "core.analytics", "false")
+
+    def execute(self) -> dict:
+        self.initialize()
         data = self.repo / "data"
         data.mkdir()
         generator = random.Random(20261210)

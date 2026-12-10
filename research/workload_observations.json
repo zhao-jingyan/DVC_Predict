@@ -1,0 +1,93 @@
+{
+  "primary_run": "artifacts/runs/workload-small-03",
+  "summary": {
+    "scope": "官方 small + 受控扫描和局部随机 pread；不是生产访问或块设备 trace",
+    "cache_scope": "未绕过页缓存，不从宿主耗时推算 HDD 延迟；校验读取单独分类",
+    "maintenance_scope": "仅命令和对象快照差分，未采集 DVC 维护字节 I/O",
+    "revision": "a9a165473a81e749c2189cbe8d356ebea1e2f6fd",
+    "dataset": {
+      "dataset": "small",
+      "dataset_oid": "dd6db8e6668087827e32a45fd903c719.dir",
+      "dataset_bytes": 93108255,
+      "dataset_files": 2226
+    },
+    "seed": 20261210,
+    "filter": "v2 删除按路径排序的 files[::10]，其余内容不变",
+    "link_type": "hardlink；每次应用打开时核对同 fd 的 inode、设备和缓存身份",
+    "removed_files": 223,
+    "versions": {
+      "v1": {
+        "files": 2226,
+        "bytes": 93108255,
+        "referenced_objects": 2227
+      },
+      "v2": {
+        "files": 2003,
+        "bytes": 85694562,
+        "referenced_objects": 2004
+      }
+    },
+    "identities": {
+      "retained_objects": 2228,
+      "shared_objects": 2003,
+      "historical_only_objects": 224
+    },
+    "scans": {
+      "v1": {
+        "requests": 2700,
+        "bytes": 93108255,
+        "transcript_sha256": "de7b48f6e0218d09ed9258d7726d069cafa4d2629e991f89dc7954d115a2e101"
+      },
+      "v2": {
+        "requests": 2456,
+        "bytes": 85694562,
+        "transcript_sha256": "aac42ef9053517935af61cd96fb509cbed0711710f7f96be1148272a6a8559cd"
+      },
+      "restored_v1": {
+        "requests": 2700,
+        "bytes": 93108255,
+        "transcript_sha256": "de7b48f6e0218d09ed9258d7726d069cafa4d2629e991f89dc7954d115a2e101"
+      },
+      "random_v2": {
+        "requests": 256,
+        "bytes": 1044297,
+        "transcript_sha256": "492bca72f033960a6208160e998030e8c8a592a703a44d007ab0d8556c083855"
+      }
+    },
+    "events": 8159,
+    "restores_verified": [
+      "v1",
+      "v2"
+    ],
+    "sha256": {
+      "events.jsonl": "81871d2d4f5c91f283f3da20295b3c31ede97fae957e9ab0919dfbfa7ef0f9af",
+      "references.json": "fcf291101378f41ba580bd6fe8d7b6d7dee93bfc9d33dec2a65279e678a44bfd",
+      "snapshots.json": "1cb9c4b483a6f9a4835cdf45c87df7ce51ef9ba17201d05f053a971d33c5365f",
+      "commands.json": "6905b0b34ecbfe0036d4945dd137399a6d55bed90a0934fc771f0d9c03ba7b02",
+      "workload.py": "83828c664f9856d370d1ae0ff45c5ddec309287ded36c5fc1f6efd3ba5ba35d5",
+      "research.py": "cd0de5802ff845c1c054466e6435559d775cc936a483c7d6cb5b6f62809a0dbf",
+      "uv.lock": "a8e7d929bcbcdb184cd93c570b4db5562f924c997c70437562a771b4d6579504",
+      "upstream_metadata": "5102d2d77eebb535a7bc812f96a67f742428fa2fe7694915ce0230c1ace86056"
+    }
+  },
+  "verification": {
+    "verified_read_events": 8112,
+    "verified_read_bytes": 272955369,
+    "version_sequence": [
+      "v1",
+      "v2",
+      "v1",
+      "v2"
+    ],
+    "normalized_reads_sha256": "5bf16376781ff16163246605cabcecd187c50896869a635fcc1122003947ae2a",
+    "scope": "逐请求核对实际缓存切片；去掉宿主时间后比较重现性，不代表设备 I/O",
+    "verifier_sha256": "44d0965e3e5c19cf8ede5aefb63b1b8c0a6ed7276614bba203ba0e1161e7ca6a"
+  },
+  "repeat": {
+    "run": "artifacts/runs/workload-small-02",
+    "normalized_reads_sha256": "5bf16376781ff16163246605cabcecd187c50896869a635fcc1122003947ae2a",
+    "same_reads": true,
+    "same_reference_labels": true,
+    "same_phase_statistics": true
+  }
+}
