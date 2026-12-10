@@ -1,0 +1,29 @@
+{
+  "dvc_bench_revision": "a9a165473a81e749c2189cbe8d356ebea1e2f6fd",
+  "dataset": "tiny",
+  "tests": 6,
+  "failures": 0,
+  "skipped": 0,
+  "timing_scope": "SSD 上的流程验证；关闭 benchmark，不作为 HDD 性能证据",
+  "msr": {
+    "source": "https://cache-datasets.s3.amazonaws.com/cache_dataset_txt/2008_msr/msr-cambridge1.tar",
+    "range": "bytes 0-1048575/3282677760",
+    "prefix_sha256": "505e2359372ee431a882831730f6811b93f1cffb8ef9d0285ee0a834ff17de01",
+    "member": "MSR-Cambridge/hm_0.csv.gz",
+    "member_compressed_bytes": 41967571,
+    "decoded_complete_rows": 9237,
+    "columns": [
+      "Timestamp",
+      "Hostname",
+      "DiskNumber",
+      "Type",
+      "Offset",
+      "Size",
+      "ResponseTime"
+    ],
+    "read_rows": 7290,
+    "write_rows": 1947,
+    "complete_trace_verified": false,
+    "dvc_version_labels": false
+  }
+}

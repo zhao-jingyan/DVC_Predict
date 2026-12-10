@@ -1,0 +1,31 @@
+{
+  "checked_on": "2026-12-10",
+  "dvc_bench": {
+    "url": "https://github.com/treeverse/dvc-bench.git",
+    "revision": "a9a165473a81e749c2189cbe8d356ebea1e2f6fd",
+    "dataset": "tiny",
+    "dataset_oid": "869bcff825707be457fd806573a61b52.dir",
+    "dataset_bytes": 17637746,
+    "dataset_files": 14
+  },
+  "msr_cambridge": {
+    "catalog": "https://github.com/cacheMon/cache_dataset",
+    "url": "https://cache-datasets.s3.amazonaws.com/cache_dataset_txt/2008_msr/msr-cambridge1.tar",
+    "prefix_bytes": 1048576,
+    "prefix_sha256": "505e2359372ee431a882831730f6811b93f1cffb8ef9d0285ee0a834ff17de01",
+    "scope": "只验证下载前缀与格式，未下载完整轨迹，未校验完整 gzip 的 MD5",
+    "redistribution": "不在本仓库分发原始记录；归档中的 DISCLAIMER 并非开源许可证"
+  },
+  "disksim_wd": {
+    "url": "https://github.com/westerndigitalcorporation/DiskSim.git",
+    "revision": "dc21ab0bd53af26ef1acd8b2b9f8dd842aaa338e"
+  },
+  "disksim_cmu": {
+    "url": "https://www.pdl.cmu.edu/PDL-FTP/DriveChar/disksim-4.0.tar.gz",
+    "sha256": "399938e521f43fb0cdbb289e041ea2fe24641aae7a38806109fbd411fd40ced6"
+  },
+  "disksim_cmake": {
+    "url": "https://github.com/lccasagrande/DiskSim.git",
+    "revision": "8ab52fefd5902338a2dc8d35e1ed645f6ad6d86f"
+  }
+}
