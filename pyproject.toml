@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dvc-predict"
+version = "0.1.0"
+description = "DVC 真实轨迹驱动的 HDD 布局仿真"
+requires-python = ">=3.11,<3.12"
+dependencies = ["dvc==3.67.1"]
+
+[dependency-groups]
+dev = ["pytest==9.0.2", "ruff==0.14.10"]
+
+[project.scripts]
+dvc-predict = "dvc_predict.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
